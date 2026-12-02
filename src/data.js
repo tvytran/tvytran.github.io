@@ -2,6 +2,14 @@ import { BookOpen, FlaskConical, Users, Leaf, Gamepad2, KeyRound, ShieldCheck, L
 
 export const projects = [
   {
+    Icon: BookOpen,
+    name: 'CURC 2026',
+    date: 'Feb 2026',
+    description: 'Columbia University Research Conference website.',
+    stack: ['Web Development'],
+    href: 'https://github.com/tvytran/curesearchconference',
+  },
+  {
     Icon: Laugh,
     name: 'The Humor Project',
     date: 'Jan 2026',
@@ -10,20 +18,12 @@ export const projects = [
     href: 'https://crkai.vercel.app/',
   },
   {
-    Icon: BookOpen,
-    name: 'CURC 2026',
-    date: 'Jan 2026',
-    description: 'Columbia University Research Conference website.',
-    stack: ['Web Development'],
-    href: 'https://github.com/tvytran/curesearchconference',
-  },
-  {
     Icon: FlaskConical,
     name: 'Molecufind',
     date: 'Jan 2026',
     description: 'Molecular similarity search by physicochemical properties, with 2D structure rendering and ADMET visualizations.',
     stack: ['Python', 'Flask', 'RDKit', 'scikit-learn'],
-    href: 'https://github.com/tvytran/Molecufiind',
+    href: 'https://tvytran.github.io/Molecufiind/',
   },
   {
     Icon: ShieldCheck,
@@ -75,9 +75,11 @@ export const experiences = [
     location: 'Manhattan, NY',
     stack: ['Python', 'AWS Lambda', 'DynamoDB', 'CloudWatch', 'SageMaker JumpStart'],
     bullets: [
-      'Built a telemetry dashboard in Amazon QuickSight tracking customer model selection and deployment across 700+ SageMaker JumpStart models, analyzing 500K+ usage events per month.',
-      'Developed 6 KPIs and a 4-stage customer journey visualization mapping user behavior from model discovery to deployment, surfacing drop-off points to inform roadmap decisions.',
-      'Fixed 5 existing telemetry methods to improve metric accuracy and built the dashboard as a scalable foundation for adoption across teams beyond our own.',
+      'Owned and shipped SageMaker JumpStart’s first unified KPI dashboard, giving the team 1 daily view of metrics that previously required chasing owners across 5 data sources.',
+      'Architected a config-driven pipeline with pluggable source adapters (Redshift, CloudWatch), where adding a KPI takes 1 JSON config entry and 0 infrastructure changes, validated via a dry-run mode.',
+      'Provisioned the full stack as infrastructure-as-code in AWS CDK, with a CI/CD pipeline deploying per-source Lambdas, least-privilege IAM roles, and EventBridge schedules.',
+      'Isolated 3 data sources in independent Lambdas publishing custom CloudWatch metrics, with 4 alarm types and 2-hour retries so one failing source never takes down the dashboard.',
+      'Built an idempotent 14-day backfill using a Step Functions loop with Parameter Store checkpointing, and fixed analytics tagging in the SageMaker Studio frontend to enable per-model click tracking.',
     ],
   },
   {
